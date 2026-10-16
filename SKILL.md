@@ -117,6 +117,19 @@ End with a short report:
 
 Offer to fix the findings as a separate step.
 
+Finish with a machine-readable verdict line, read by other skills such as a
+pre-publish orchestrator:
+
+```
+UHPTEST: BLOCK|WARN|CLEAN written=<n> passed=<n> failed=<n> open_questions=<n>
+```
+
+- **BLOCK**: the existing test suite is broken, or a failing test exposes a confirmed
+  high-impact bug (data loss, wrong results on common input, crash on normal use,
+  security issue).
+- **WARN**: other failing tests or open contract questions.
+- **CLEAN**: every new test passes and no open questions remain.
+
 ## Example
 
 Target: `def add(a, b): return a + b`
